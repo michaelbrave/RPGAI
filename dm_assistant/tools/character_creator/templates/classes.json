@@ -1,0 +1,173 @@
+{
+  "description": "D&D 5e class templates with features and progressions",
+  "classes": {
+    "fighter": {
+      "name": "Fighter",
+      "hit_die": 10,
+      "primary_ability": ["Strength", "Dexterity"],
+      "saving_throw_proficiencies": ["Strength", "Constitution"],
+      "skill_choices": 2,
+      "skill_list": ["Acrobatics", "Animal Handling", "Athletics", "History", "Insight", "Intimidation", "Perception", "Survival"],
+      "armor_proficiencies": ["Light armor", "Medium armor", "Heavy armor", "Shields"],
+      "weapon_proficiencies": ["Simple weapons", "Martial weapons"],
+      "equipment": {
+        "armor": "Chain mail",
+        "weapons": ["Longsword", "Shield"],
+        "tools": [],
+        "other": ["Explorer's pack", "20 arrows"]
+      },
+      "features": {
+        "1": ["Fighting Style", "Second Wind"],
+        "2": ["Action Surge"],
+        "3": ["Martial Archetype"],
+        "4": ["Ability Score Improvement"],
+        "5": ["Extra Attack"]
+      },
+      "description": "Masters of combat, fighters excel with weapons and armor."
+    },
+    "wizard": {
+      "name": "Wizard",
+      "hit_die": 6,
+      "primary_ability": ["Intelligence"],
+      "saving_throw_proficiencies": ["Intelligence", "Wisdom"],
+      "skill_choices": 2,
+      "skill_list": ["Arcana", "History", "Insight", "Investigation", "Medicine", "Religion"],
+      "armor_proficiencies": [],
+      "weapon_proficiencies": ["Daggers", "Darts", "Slings", "Quarterstaffs", "Light crossbows"],
+      "equipment": {
+        "armor": "None",
+        "weapons": ["Quarterstaff"],
+        "tools": [],
+        "other": ["Spellbook", "Scholar's pack", "Spell component pouch"]
+      },
+      "spellcasting": {
+        "ability": "Intelligence",
+        "ritual_casting": true,
+        "spellcasting_focus": "Arcane focus",
+        "spell_slots": {
+          "1": [2, 0, 0, 0, 0, 0, 0, 0, 0],
+          "2": [3, 0, 0, 0, 0, 0, 0, 0, 0],
+          "3": [4, 2, 0, 0, 0, 0, 0, 0, 0],
+          "4": [4, 3, 0, 0, 0, 0, 0, 0, 0],
+          "5": [4, 3, 2, 0, 0, 0, 0, 0, 0]
+        }
+      },
+      "features": {
+        "1": ["Spellcasting", "Arcane Recovery"],
+        "2": ["Arcane Tradition"],
+        "3": ["Cantrip Formulas"],
+        "4": ["Ability Score Improvement"],
+        "5": ["Third Level Spells"]
+      },
+      "description": "Scholarly magic-users who prepare spells from their spellbooks."
+    },
+    "rogue": {
+      "name": "Rogue",
+      "hit_die": 8,
+      "primary_ability": ["Dexterity"],
+      "saving_throw_proficiencies": ["Dexterity", "Intelligence"],
+      "skill_choices": 4,
+      "skill_list": ["Acrobatics", "Athletics", "Deception", "Insight", "Intimidation", "Investigation", "Perception", "Performance", "Persuasion", "Sleight of Hand", "Stealth"],
+      "armor_proficiencies": ["Light armor"],
+      "weapon_proficiencies": ["Simple weapons", "Hand crossbows", "Longswords", "Rapiers", "Shortswords"],
+      "equipment": {
+        "armor": "Leather armor",
+        "weapons": ["Rapier", "Shortbow"],
+        "tools": ["Thieves' tools"],
+        "other": ["Burglar's pack", "20 arrows"]
+      },
+      "features": {
+        "1": ["Expertise", "Sneak Attack", "Thieves' Cant"],
+        "2": ["Cunning Action"],
+        "3": ["Roguish Archetype"],
+        "4": ["Ability Score Improvement"],
+        "5": ["Uncanny Dodge"]
+      },
+      "description": "Specialists in stealth, skills, and precision strikes."
+    },
+    "cleric": {
+      "name": "Cleric",
+      "hit_die": 8,
+      "primary_ability": ["Wisdom"],
+      "saving_throw_proficiencies": ["Wisdom", "Charisma"],
+      "skill_choices": 2,
+      "skill_list": ["History", "Insight", "Medicine", "Persuasion", "Religion"],
+      "armor_proficiencies": ["Light armor", "Medium armor", "Shields"],
+      "weapon_proficiencies": ["Simple weapons"],
+      "equipment": {
+        "armor": "Scale mail",
+        "weapons": ["Mace", "Shield"],
+        "tools": [],
+        "other": ["Priest's pack", "Holy symbol"]
+      },
+      "spellcasting": {
+        "ability": "Wisdom",
+        "ritual_casting": true,
+        "spellcasting_focus": "Holy symbol",
+        "spell_slots": {
+          "1": [2, 0, 0, 0, 0, 0, 0, 0, 0],
+          "2": [3, 0, 0, 0, 0, 0, 0, 0, 0],
+          "3": [4, 2, 0, 0, 0, 0, 0, 0, 0],
+          "4": [4, 3, 0, 0, 0, 0, 0, 0, 0],
+          "5": [4, 3, 2, 0, 0, 0, 0, 0, 0]
+        }
+      },
+      "features": {
+        "1": ["Spellcasting", "Divine Domain"],
+        "2": ["Channel Divinity", "Turn Undead"],
+        "3": ["Domain Feature"],
+        "4": ["Ability Score Improvement"],
+        "5": ["Destroy Undead"]
+      },
+      "description": "Divine spellcasters who serve deities and heal allies."
+    },
+    "ranger": {
+      "name": "Ranger",
+      "hit_die": 10,
+      "primary_ability": ["Dexterity", "Wisdom"],
+      "saving_throw_proficiencies": ["Strength", "Dexterity"],
+      "skill_choices": 3,
+      "skill_list": ["Animal Handling", "Athletics", "Insight", "Investigation", "Nature", "Perception", "Stealth", "Survival"],
+      "armor_proficiencies": ["Light armor", "Medium armor", "Shields"],
+      "weapon_proficiencies": ["Simple weapons", "Martial weapons"],
+      "equipment": {
+        "armor": "Leather armor",
+        "weapons": ["Shortsword", "Longbow"],
+        "tools": [],
+        "other": ["Explorer's pack", "20 arrows"]
+      },
+      "features": {
+        "1": ["Favored Enemy", "Natural Explorer"],
+        "2": ["Fighting Style", "Spellcasting"],
+        "3": ["Ranger Archetype"],
+        "4": ["Ability Score Improvement"],
+        "5": ["Extra Attack"]
+      },
+      "description": "Warriors of the wilderness skilled in tracking and survival."
+    },
+    "barbarian": {
+      "name": "Barbarian",
+      "hit_die": 12,
+      "primary_ability": ["Strength"],
+      "saving_throw_proficiencies": ["Strength", "Constitution"],
+      "skill_choices": 2,
+      "skill_list": ["Animal Handling", "Athletics", "Intimidation", "Nature", "Perception", "Survival"],
+      "armor_proficiencies": ["Light armor", "Medium armor", "Shields"],
+      "weapon_proficiencies": ["Simple weapons", "Martial weapons"],
+      "equipment": {
+        "armor": "None",
+        "weapons": ["Greataxe", "Handaxe"],
+        "tools": [],
+        "other": ["Explorer's pack", "4 javelins"]
+      },
+      "features": {
+        "1": ["Rage", "Unarmored Defense"],
+        "2": ["Reckless Attack", "Danger Sense"],
+        "3": ["Primal Path"],
+        "4": ["Ability Score Improvement"],
+        "5": ["Extra Attack", "Fast Movement"]
+      },
+      "description": "Fierce warriors who enter battle rages for enhanced combat prowess."
+    }
+  }
+}

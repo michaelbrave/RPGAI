@@ -1,0 +1,57 @@
+{
+  "description": "Character generation configuration data",
+  "stat_generation_methods": {
+    "standard": {
+      "name": "Standard (4d6 drop lowest)",
+      "description": "Roll 4d6, drop the lowest die, repeat 6 times"
+    },
+    "point_buy": {
+      "name": "Point Buy (27 points)",
+      "description": "Start with all 8s, spend 27 points to increase abilities",
+      "base_scores": [8, 8, 8, 8, 8, 8],
+      "point_costs": {
+        "9": 1, "10": 1, "11": 1, "12": 1, "13": 1, "14": 1,
+        "15": 2, "16": 2, "17": 2, "18": 2
+      },
+      "max_score": 15
+    },
+    "heroic": {
+      "name": "Heroic (4d6 drop lowest, reroll 1s)",
+      "description": "Roll 4d6, drop lowest, reroll any 1s once"
+    },
+    "elite_array": {
+      "name": "Elite Array",
+      "description": "Use the standard elite array: 15, 14, 13, 12, 10, 8",
+      "scores": [15, 14, 13, 12, 10, 8]
+    }
+  },
+  "ability_scores": ["strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"],
+  "default_level_range": [1, 5],
+  "npc_roles": {
+    "merchant": {
+      "preferred_classes": ["rogue", "cleric"],
+      "stat_priorities": ["charisma", "intelligence", "wisdom"],
+      "level_range": [1, 3]
+    },
+    "guard": {
+      "preferred_classes": ["fighter", "ranger"],
+      "stat_priorities": ["strength", "constitution", "dexterity"],
+      "level_range": [1, 4]
+    },
+    "scholar": {
+      "preferred_classes": ["wizard", "cleric"],
+      "stat_priorities": ["intelligence", "wisdom", "constitution"],
+      "level_range": [2, 5]
+    },
+    "innkeeper": {
+      "preferred_classes": ["rogue", "cleric"],
+      "stat_priorities": ["charisma", "wisdom", "constitution"],
+      "level_range": [1, 2]
+    },
+    "bandit": {
+      "preferred_classes": ["rogue", "fighter", "ranger"],
+      "stat_priorities": ["dexterity", "strength", "constitution"],
+      "level_range": [1, 3]
+    }
+  }
+}

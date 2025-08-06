@@ -1,0 +1,70 @@
+{
+  "description": "Dungeon themes with consistent styling and encounters",
+  "themes": {
+    "ancient_crypt": {
+      "name": "Ancient Crypt",
+      "description": "A burial site filled with undead and dark magic",
+      "atmosphere": ["dark", "musty", "cold", "oppressive"],
+      "common_rooms": ["burial_chamber", "ossuary", "chapel", "tomb"],
+      "typical_enemies": ["skeleton", "zombie", "specter", "wight"],
+      "treasure_types": ["burial_goods", "ancient_coins", "holy_items"],
+      "environmental_features": ["cobwebs", "dust", "crumbling_stone", "ancient_symbols"],
+      "lighting": "dim_or_dark",
+      "sounds": ["echoing_footsteps", "dripping", "distant_moaning"],
+      "traps": ["pressure_plate", "poison_dart", "falling_stone"],
+      "boss_types": ["lich", "death_knight", "mummy_lord"]
+    },
+    "abandoned_mine": {
+      "name": "Abandoned Mine",
+      "description": "Dwarven ruins with cave-ins and mineral wealth",
+      "atmosphere": ["dusty", "claustrophobic", "echoing", "industrial"],
+      "common_rooms": ["mining_shaft", "ore_chamber", "equipment_room", "sleeping_quarters"],
+      "typical_enemies": ["kobold", "dark_dwarf", "earth_elemental", "cave_bear"],
+      "treasure_types": ["precious_metals", "gems", "mining_equipment"],
+      "environmental_features": ["mine_cart_tracks", "support_beams", "pickaxes", "ore_veins"],
+      "lighting": "torch_lit",
+      "sounds": ["dripping_water", "creaking_wood", "distant_hammering"],
+      "traps": ["cave_in", "gas_pocket", "unstable_floor"],
+      "boss_types": ["earth_elemental", "dwarf_warlord", "underground_dragon"]
+    },
+    "wizards_tower": {
+      "name": "Wizard's Tower",
+      "description": "Magical laboratory with arcane traps and creatures",
+      "atmosphere": ["magical", "mysterious", "otherworldly", "scholarly"],
+      "common_rooms": ["laboratory", "library", "summoning_circle", "bedroom"],
+      "typical_enemies": ["animated_armor", "imp", "elemental", "construct"],
+      "treasure_types": ["spell_components", "magic_items", "spellbooks"],
+      "environmental_features": ["magical_circles", "floating_objects", "glowing_runes", "arcane_apparatus"],
+      "lighting": "magical_light",
+      "sounds": ["humming_energy", "bubbling_potions", "whispered_incantations"],
+      "traps": ["magic_mouth", "teleportation_trap", "polymorph_trap"],
+      "boss_types": ["archmage", "lich", "demon"]
+    },
+    "bandit_stronghold": {
+      "name": "Bandit Stronghold",
+      "description": "Fortified hideout with human enemies and stolen goods",
+      "atmosphere": ["lawless", "rough", "smoky", "vigilant"],
+      "common_rooms": ["barracks", "armory", "treasure_vault", "common_room"],
+      "typical_enemies": ["bandit", "brigand", "captain", "mercenary"],
+      "treasure_types": ["stolen_goods", "coins", "weapons", "supplies"],
+      "environmental_features": ["weapon_racks", "bedrolls", "campfires", "lookout_posts"],
+      "lighting": "firelight",
+      "sounds": ["raucous_laughter", "clinking_coins", "sharpening_weapons"],
+      "traps": ["alarm_bell", "crossbow_trap", "pit_trap"],
+      "boss_types": ["bandit_lord", "mercenary_captain", "fallen_paladin"]
+    },
+    "natural_cave": {
+      "name": "Natural Cave",
+      "description": "Underground caverns with beasts and environmental hazards",
+      "atmosphere": ["primal", "damp", "earthy", "wild"],
+      "common_rooms": ["cavern", "underground_lake", "crystal_chamber", "narrow_passage"],
+      "typical_enemies": ["bat", "bear", "spider", "troll"],
+      "treasure_types": ["natural_gems", "rare_minerals", "animal_parts"],
+      "environmental_features": ["stalactites", "underground_stream", "moss", "crystal_formations"],
+      "lighting": "natural_dim",
+      "sounds": ["dripping_water", "bat_wings", "animal_calls"],
+      "traps": ["slippery_rocks", "unstable_ceiling", "deep_water"],
+      "boss_types": ["owlbear", "bulette", "young_dragon"]
+    }
+  }
+}

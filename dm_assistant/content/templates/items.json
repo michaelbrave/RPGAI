@@ -1,0 +1,179 @@
+{
+    "description": "Item generation templates",
+    "weapon_types": {
+        "melee": {
+            "simple": [
+                {"name": "Club", "damage": "1d4", "properties": ["light"]},
+                {"name": "Dagger", "damage": "1d4", "properties": ["finesse", "light", "thrown"]},
+                {"name": "Handaxe", "damage": "1d6", "properties": ["light", "thrown"]},
+                {"name": "Spear", "damage": "1d6", "properties": ["thrown", "versatile"]}
+            ],
+            "martial": [
+                {"name": "Longsword", "damage": "1d8", "properties": ["versatile"]},
+                {"name": "Battleaxe", "damage": "1d8", "properties": ["versatile"]},
+                {"name": "Warhammer", "damage": "1d8", "properties": ["versatile"]},
+                {"name": "Greatsword", "damage": "2d6", "properties": ["heavy", "two-handed"]}
+            ]
+        },
+        "ranged": {
+            "simple": [
+                {"name": "Light Crossbow", "damage": "1d8", "range": "80/320", "properties": ["loading", "two-handed"]},
+                {"name": "Shortbow", "damage": "1d6", "range": "80/320", "properties": ["two-handed"]}
+            ],
+            "martial": [
+                {"name": "Longbow", "damage": "1d8", "range": "150/600", "properties": ["heavy", "two-handed"]},
+                {"name": "Heavy Crossbow", "damage": "1d10", "range": "100/400", "properties": ["heavy", "loading", "two-handed"]}
+            ]
+        }
+    },
+    "armor_types": {
+        "light": [
+            {"name": "Leather Armor", "ac": 11, "max_dex": 99, "cost": "10 gp"},
+            {"name": "Studded Leather", "ac": 12, "max_dex": 99, "cost": "45 gp"}
+        ],
+        "medium": [
+            {"name": "Hide Armor", "ac": 12, "max_dex": 2, "cost": "10 gp"},
+            {"name": "Chain Shirt", "ac": 13, "max_dex": 2, "cost": "50 gp"},
+            {"name": "Scale Mail", "ac": 14, "max_dex": 2, "cost": "50 gp"}
+        ],
+        "heavy": [
+            {"name": "Chain Mail", "ac": 16, "max_dex": 0, "cost": "75 gp"},
+            {"name": "Plate Armor", "ac": 18, "max_dex": 0, "cost": "1500 gp"}
+        ]
+    },
+    "magic_items": {
+        "common": [
+            {
+                "name": "Potion of Healing",
+                "type": "consumable",
+                "effect": "Heals 2d4+2 hit points",
+                "rarity": "common"
+            },
+            {
+                "name": "Torch, Everburning",
+                "type": "wondrous",
+                "effect": "Provides light indefinitely",
+                "rarity": "common"
+            }
+        ],
+        "uncommon": [
+            {
+                "name": "+1 Weapon",
+                "type": "weapon",
+                "effect": "+1 to attack and damage rolls",
+                "rarity": "uncommon"
+            },
+            {
+                "name": "Cloak of Protection",
+                "type": "wondrous",
+                "effect": "+1 to AC and saving throws",
+                "rarity": "uncommon"
+            },
+            {
+                "name": "Bag of Holding",
+                "type": "wondrous", 
+                "effect": "Can hold up to 500 lbs in extradimensional space",
+                "rarity": "uncommon"
+            }
+        ],
+        "rare": [
+            {
+                "name": "+2 Weapon",
+                "type": "weapon",
+                "effect": "+2 to attack and damage rolls",
+                "rarity": "rare"
+            },
+            {
+                "name": "Ring of Protection",
+                "type": "ring",
+                "effect": "+1 to AC and saving throws",
+                "rarity": "rare"
+            }
+        ]
+    },
+    "treasure_generation": {
+        "individual": {
+            "cr_0_4": {
+                "coins": {
+                    "copper": {"type": "dice_roll", "count": 5, "sides": 6},
+                    "silver": {"type": "dice_roll", "count": 1, "sides": 6}
+                },
+                "items_chance": 0.15
+            },
+            "cr_5_10": {
+                "coins": {
+                    "silver": {"type": "dice_roll", "count": 4, "sides": 6, "modifier": 0},
+                    "gold": {"type": "dice_roll", "count": 1, "sides": 6}
+                },
+                "items_chance": 0.3
+            },
+            "cr_11_16": {
+                "coins": {
+                    "gold": {"type": "dice_roll", "count": 2, "sides": 6, "modifier": 10},
+                    "platinum": {"type": "dice_roll", "count": 1, "sides": 6}
+                },
+                "items_chance": 0.5
+            }
+        },
+        "hoard": {
+            "small": {
+                "coins": {
+                    "copper": {"type": "dice_roll", "count": 6, "sides": 6, "modifier": 0, "multiplier": 100},
+                    "silver": {"type": "dice_roll", "count": 3, "sides": 6, "modifier": 0, "multiplier": 100},
+                    "gold": {"type": "dice_roll", "count": 2, "sides": 6, "modifier": 0, "multiplier": 10}
+                },
+                "magic_items": 1,
+                "art_objects": {"type": "dice_roll", "count": 1, "sides": 3}
+            },
+            "medium": {
+                "coins": {
+                    "silver": {"type": "dice_roll", "count": 4, "sides": 6, "modifier": 0, "multiplier": 100},
+                    "gold": {"type": "dice_roll", "count": 1, "sides": 6, "modifier": 0, "multiplier": 100},
+                    "platinum": {"type": "dice_roll", "count": 1, "sides": 6, "modifier": 0, "multiplier": 10}
+                },
+                "magic_items": {"type": "dice_roll", "count": 1, "sides": 3},
+                "art_objects": {"type": "dice_roll", "count": 1, "sides": 4}
+            }
+        }
+    },
+    "mundane_items": {
+        "adventuring_gear": [
+            "Backpack", "Bedroll", "Rope (50 feet)", "Torches (10)",
+            "Rations (1 day)", "Waterskin", "Tinderbox", "Crowbar",
+            "Hammer", "Pitons (10)", "Lantern", "Oil (1 flask)",
+            "Blanket", "Canvas (1 sq. yard)", "Chain (10 feet)",
+            "Chalk (1 piece)", "Chest", "Climber's Kit"
+        ],
+        "tools": [
+            "Thieves' Tools", "Artisan's Tools", "Disguise Kit",
+            "Forgery Kit", "Gaming Set", "Herbalism Kit",
+            "Musical Instrument", "Navigator's Tools", "Poisoner's Kit"
+        ],
+        "containers": [
+            "Pouch", "Sack", "Barrel", "Basket", "Bottle",
+            "Bucket", "Case", "Chest", "Flask", "Jug", "Pot", "Vial"
+        ]
+    },
+    "random_generation": {
+        "weapon": {
+            "type": "random_choice",
+            "options": ["melee_simple", "melee_martial", "ranged_simple", "ranged_martial"],
+            "weights": [0.4, 0.3, 0.2, 0.1]
+        },
+        "armor": {
+            "type": "random_choice", 
+            "options": ["light", "medium", "heavy"],
+            "weights": [0.5, 0.3, 0.2]
+        },
+        "magic_item_rarity": {
+            "type": "random_choice",
+            "options": ["common", "uncommon", "rare", "very_rare", "legendary"],
+            "weights": [0.5, 0.3, 0.15, 0.04, 0.01]
+        },
+        "treasure_size": {
+            "type": "random_choice",
+            "options": ["small", "medium", "large"],
+            "weights": [0.6, 0.3, 0.1]
+        }
+    }
+}

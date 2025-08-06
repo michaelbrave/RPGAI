@@ -1,0 +1,115 @@
+{
+  "description": "D&D 5e race templates with modifiers and features",
+  "races": {
+    "human": {
+      "name": "Human",
+      "size": "Medium",
+      "speed": 30,
+      "ability_modifiers": {
+        "strength": 1,
+        "dexterity": 1,
+        "constitution": 1,
+        "intelligence": 1,
+        "wisdom": 1,
+        "charisma": 1
+      },
+      "traits": ["Extra Language", "Extra Skill"],
+      "languages": ["Common"],
+      "description": "Versatile and ambitious, humans are the most adaptable race."
+    },
+    "elf": {
+      "name": "Elf",
+      "size": "Medium", 
+      "speed": 30,
+      "ability_modifiers": {
+        "dexterity": 2
+      },
+      "traits": ["Darkvision", "Keen Senses", "Fey Ancestry", "Trance"],
+      "languages": ["Common", "Elvish"],
+      "skills": ["Perception"],
+      "description": "Graceful and long-lived, elves are masters of magic and archery."
+    },
+    "dwarf": {
+      "name": "Dwarf",
+      "size": "Medium",
+      "speed": 25,
+      "ability_modifiers": {
+        "constitution": 2
+      },
+      "traits": ["Darkvision", "Dwarven Resilience", "Stonecunning"],
+      "languages": ["Common", "Dwarvish"],
+      "weapon_proficiencies": ["Battleaxe", "Handaxe", "Light hammer", "Warhammer"],
+      "description": "Hardy and traditional, dwarves are renowned miners and warriors."
+    },
+    "halfling": {
+      "name": "Halfling",
+      "size": "Small",
+      "speed": 25,
+      "ability_modifiers": {
+        "dexterity": 2
+      },
+      "traits": ["Lucky", "Brave", "Halfling Nimbleness"],
+      "languages": ["Common", "Halfling"],
+      "description": "Small and cheerful, halflings value comfort and simple pleasures."
+    },
+    "dragonborn": {
+      "name": "Dragonborn",
+      "size": "Medium",
+      "speed": 30,
+      "ability_modifiers": {
+        "strength": 2,
+        "charisma": 1
+      },
+      "traits": ["Draconic Ancestry", "Breath Weapon", "Damage Resistance"],
+      "languages": ["Common", "Draconic"],
+      "description": "Proud dragon-folk with breath weapons and draconic heritage."
+    },
+    "gnome": {
+      "name": "Gnome", 
+      "size": "Small",
+      "speed": 25,
+      "ability_modifiers": {
+        "intelligence": 2
+      },
+      "traits": ["Darkvision", "Gnome Cunning"],
+      "languages": ["Common", "Gnomish"],
+      "description": "Small and curious, gnomes are natural tinkerers and spellcasters."
+    },
+    "half-elf": {
+      "name": "Half-Elf",
+      "size": "Medium",
+      "speed": 30,
+      "ability_modifiers": {
+        "charisma": 2
+      },
+      "traits": ["Darkvision", "Fey Ancestry", "Extra Skills"],
+      "languages": ["Common", "Elvish"],
+      "description": "Caught between two worlds, half-elves are charismatic and adaptable."
+    },
+    "half-orc": {
+      "name": "Half-Orc",
+      "size": "Medium",
+      "speed": 30,
+      "ability_modifiers": {
+        "strength": 2,
+        "constitution": 1
+      },
+      "traits": ["Darkvision", "Relentless Endurance", "Savage Attacks"],
+      "languages": ["Common", "Orc"],
+      "skills": ["Intimidation"],
+      "description": "Strong and fierce, half-orcs struggle with their dual nature."
+    },
+    "tiefling": {
+      "name": "Tiefling",
+      "size": "Medium",
+      "speed": 30,
+      "ability_modifiers": {
+        "intelligence": 1,
+        "charisma": 2
+      },
+      "traits": ["Darkvision", "Hellish Resistance", "Infernal Legacy"],
+      "languages": ["Common", "Infernal"],
+      "description": "Bearing infernal heritage, tieflings are often mistrusted but resilient."
+    }
+  }
+}

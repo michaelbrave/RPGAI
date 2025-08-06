@@ -1,0 +1,44 @@
+{
+    "standard_dice": [4, 6, 8, 10, 12, 20, 100],
+    "ability_scores": {
+        "method": "4d6_drop_lowest",
+        "count": 6
+    },
+    "common_rolls": {
+        "attack": "1d20",
+        "damage": "1d8",
+        "initiative": "1d20",
+        "hit_die": "1d8",
+        "healing": "1d8+1",
+        "fireball": "8d6",
+        "magic_missile": "1d4+1"
+    },
+    "roll_types": {
+        "advantage": {
+            "description": "Roll twice, take the higher result",
+            "notation": "advantage"
+        },
+        "disadvantage": {
+            "description": "Roll twice, take the lower result", 
+            "notation": "disadvantage"
+        }
+    },
+    "ability_score_methods": {
+        "standard": {
+            "description": "Roll 4d6, drop lowest",
+            "dice": "4d6_drop_lowest"
+        },
+        "heroic": {
+            "description": "Roll 4d6, drop lowest, reroll 1s once",
+            "dice": "4d6_drop_lowest_reroll_ones"
+        },
+        "classic": {
+            "description": "Roll 3d6 straight",
+            "dice": "3d6"
+        },
+        "point_buy": {
+            "description": "Use standard point buy array",
+            "values": [15, 14, 13, 12, 10, 8]
+        }
+    }
+}

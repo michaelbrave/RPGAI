@@ -1,0 +1,115 @@
+{
+    "description": "Monster generation templates",
+    "creature_types": {
+        "humanoid": {
+            "examples": ["Bandit", "Guard", "Cultist", "Noble", "Commoner"],
+            "common_abilities": ["weapon attacks", "multiattack"],
+            "environments": ["urban", "civilized", "ruins"]
+        },
+        "undead": {
+            "examples": ["Skeleton", "Zombie", "Wight", "Specter", "Lich"],
+            "common_abilities": ["undead fortitude", "life drain", "fear"],
+            "environments": ["graveyard", "crypt", "haunted"]
+        },
+        "beast": {
+            "examples": ["Wolf", "Bear", "Eagle", "Snake", "Lion"],
+            "common_abilities": ["keen senses", "pack tactics", "charge"],
+            "environments": ["forest", "mountains", "plains"]
+        },
+        "goblinoid": {
+            "examples": ["Goblin", "Hobgoblin", "Bugbear", "Orc"],
+            "common_abilities": ["darkvision", "aggressive", "nimble escape"],
+            "environments": ["caves", "ruins", "wilderness"]
+        }
+    },
+    "encounters_by_cr": {
+        "1/8": {
+            "creatures": [
+                {"name": "Bandit", "type": "humanoid", "hp": "2d8", "ac": 12},
+                {"name": "Goblin", "type": "goblinoid", "hp": "2d6", "ac": 15},
+                {"name": "Kobold", "type": "humanoid", "hp": "2d6-2", "ac": 12}
+            ]
+        },
+        "1/4": {
+            "creatures": [
+                {"name": "Skeleton", "type": "undead", "hp": "2d8+4", "ac": 13},
+                {"name": "Zombie", "type": "undead", "hp": "3d8+9", "ac": 8},
+                {"name": "Wolf", "type": "beast", "hp": "2d8+2", "ac": 13}
+            ]
+        },
+        "1/2": {
+            "creatures": [
+                {"name": "Orc", "type": "humanoid", "hp": "2d8+6", "ac": 13},
+                {"name": "Scout", "type": "humanoid", "hp": "3d8", "ac": 13},
+                {"name": "Warhorse", "type": "beast", "hp": "3d10+9", "ac": 11}
+            ]
+        },
+        "1": {
+            "creatures": [
+                {"name": "Bugbear", "type": "goblinoid", "hp": "5d8+5", "ac": 16},
+                {"name": "Specter", "type": "undead", "hp": "5d8", "ac": 12},
+                {"name": "Brown Bear", "type": "beast", "hp": "4d10+4", "ac": 11}
+            ]
+        }
+    },  
+    "random_encounters": {
+        "forest": {
+            "common": [
+                {"creature": "Wolf", "number": "1d4", "probability": 0.3},
+                {"creature": "Bandit", "number": "1d6", "probability": 0.2},
+                {"creature": "Goblin", "number": "2d4", "probability": 0.25},
+                {"creature": "Brown Bear", "number": 1, "probability": 0.1}
+            ],
+            "rare": [
+                {"creature": "Owlbear", "number": 1, "probability": 0.05},
+                {"creature": "Treant", "number": 1, "probability": 0.02}
+            ]
+        },
+        "dungeon": {
+            "common": [
+                {"creature": "Skeleton", "number": "2d4", "probability": 0.25},
+                {"creature": "Zombie", "number": "1d6", "probability": 0.2},
+                {"creature": "Goblin", "number": "2d6", "probability": 0.2},
+                {"creature": "Orc", "number": "1d4", "probability": 0.15}
+            ],
+            "rare": [
+                {"creature": "Specter", "number": 1, "probability": 0.08},
+                {"creature": "Minotaur", "number": 1, "probability": 0.05}
+            ]
+        },
+        "urban": {
+            "common": [
+                {"creature": "Bandit", "number": "1d4", "probability": 0.3},
+                {"creature": "Guard", "number": "1d4", "probability": 0.2},
+                {"creature": "Cultist", "number": "2d4", "probability": 0.15},
+                {"creature": "Thug", "number": "1d2", "probability": 0.2}
+            ],
+            "rare": [
+                {"creature": "Assassin", "number": 1, "probability": 0.05},
+                {"creature": "Vampire Spawn", "number": 1, "probability": 0.03}
+            ]
+        }
+    },
+    "treasure_by_type": {
+        "humanoid": {
+            "coins": {"type": "dice_roll", "count": 2, "sides": 6, "modifier": 0},
+            "items": ["weapon", "armor", "trinket"],
+            "chance": 0.6
+        },
+        "undead": {
+            "coins": {"type": "dice_roll", "count": 1, "sides": 4, "modifier": 0},
+            "items": ["ancient trinket", "cursed item"],
+            "chance": 0.3
+        },
+        "beast": {
+            "coins": 0,
+            "items": ["pelt", "claw", "tooth"],
+            "chance": 0.8
+        },
+        "goblinoid": {
+            "coins": {"type": "dice_roll", "count": 1, "sides": 6, "modifier": 5},
+            "items": ["crude weapon", "shiny trinket"],
+            "chance": 0.7
+        }
+    }
+}

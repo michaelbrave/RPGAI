@@ -1,0 +1,60 @@
+{
+  "description": "Dungeon generation configuration and parameters",
+  "default_parameters": {
+    "min_rooms": 3,
+    "max_rooms": 20,
+    "default_rooms": 8,
+    "secret_room_chance": 0.2,
+    "trap_chance": 0.3,
+    "treasure_chance": 0.4,
+    "encounter_chance": 0.6
+  },
+  "difficulty_scaling": {
+    "party_levels": {
+      "1": {"cr_range": [0.125, 0.5], "treasure_level": "low"},
+      "2": {"cr_range": [0.25, 1], "treasure_level": "low"},
+      "3": {"cr_range": [0.5, 2], "treasure_level": "medium"},
+      "4": {"cr_range": [1, 3], "treasure_level": "medium"},
+      "5": {"cr_range": [2, 4], "treasure_level": "high"}
+    }
+  },
+  "treasure_distribution": {
+    "low": {
+      "coins": [10, 100],
+      "magic_items": 0.1,
+      "art_objects": 0.2
+    },
+    "medium": {
+      "coins": [50, 500],
+      "magic_items": 0.3,
+      "art_objects": 0.4
+    },
+    "high": {
+      "coins": [200, 2000],
+      "magic_items": 0.6,
+      "art_objects": 0.5
+    }
+  },
+  "room_purposes": [
+    "entrance",
+    "guardian",
+    "puzzle",
+    "encounter", 
+    "treasure",
+    "rest",
+    "trap",
+    "empty",
+    "boss",
+    "secret"
+  ],
+  "connection_descriptors": [
+    "narrow passage",
+    "wide corridor",
+    "winding tunnel",
+    "steep stairs",
+    "hidden door",
+    "locked gate",
+    "crumbling archway",
+    "iron portcullis"
+  ]
+}

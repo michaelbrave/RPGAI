@@ -1,0 +1,181 @@
+{
+    "description": "Core OSR-style rules for the DM Assistant",
+    "predicates": [
+        "ability_modifier",
+        "saving_throw", 
+        "combat_modifier",
+        "movement_rate",
+        "exploration_rule",
+        "player",
+        "player_stat",
+        "has_item",
+        "current_location",
+        "game_time",
+        "can_cast_spell",
+        "valid_generation"
+    ],
+    "facts": [
+        {
+            "predicate": "ability_modifier",
+            "args": [3, -4]
+        },
+        {
+            "predicate": "ability_modifier", 
+            "args": [4, -3]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [5, -3]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [6, -2]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [7, -2]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [8, -1]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [9, -1]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [10, 0]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [11, 0]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [12, 1]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [13, 1]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [14, 2]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [15, 2]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [16, 3]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [17, 3]
+        },
+        {
+            "predicate": "ability_modifier",
+            "args": [18, 4]
+        },
+        {
+            "predicate": "saving_throw",
+            "args": ["death", 14]
+        },
+        {
+            "predicate": "saving_throw",
+            "args": ["wands", 15]
+        },
+        {
+            "predicate": "saving_throw",
+            "args": ["paralysis", 14]
+        },
+        {
+            "predicate": "saving_throw",
+            "args": ["breath", 16]
+        },
+        {
+            "predicate": "saving_throw",
+            "args": ["spells", 15]
+        },
+        {
+            "predicate": "movement_rate",
+            "args": ["human", 120]
+        },
+        {
+            "predicate": "movement_rate",
+            "args": ["halfling", 90]
+        },
+        {
+            "predicate": "movement_rate",
+            "args": ["dwarf", 90]
+        },
+        {
+            "predicate": "movement_rate",
+            "args": ["elf", 120]
+        }
+    ],
+    "rules": [
+        {
+            "rule": "effective_ability(Player, Ability, EffectiveScore) <= player_stat(Player, Ability, BaseScore) & player_stat(Player, Ability_bonus, Bonus) & (EffectiveScore == BaseScore + Bonus)"
+        },
+        {
+            "rule": "effective_ability(Player, Ability, BaseScore) <= player_stat(Player, Ability, BaseScore)"
+        },
+        {
+            "rule": "ability_check_target(Player, Ability, Target) <= effective_ability(Player, Ability, Score) & ability_modifier(Score, Modifier) & (Target == 10 + Modifier)"
+        },
+        {
+            "rule": "can_carry(Player, Weight) <= player_stat(Player, strength, Str) & (MaxWeight == Str * 10) & (Weight <= MaxWeight)"
+        },
+        {
+            "rule": "is_encumbered(Player) <= player_stat(Player, strength, Str) & has_total_weight(Player, Weight) & (Weight > Str * 10)"
+        },
+        {
+            "rule": "attack_bonus(Player, AttackBonus) <= player_stat(Player, level, Level) & player_stat(Player, player_class, Class) & class_attack_bonus(Class, Level, AttackBonus)"
+        },
+        {
+            "rule": "class_attack_bonus(fighter, Level, Level) <= player_stat(_, level, Level)"
+        },
+        {
+            "rule": "class_attack_bonus(cleric, Level, Bonus) <= player_stat(_, level, Level) & (Bonus == Level / 2)"
+        },
+        {
+            "rule": "class_attack_bonus(magic_user, Level, Bonus) <= player_stat(_, level, Level) & (Bonus == Level / 3)"
+        },
+        {
+            "rule": "class_attack_bonus(thief, Level, Bonus) <= player_stat(_, level, Level) & (Bonus == Level / 2)"  
+        },
+        {
+            "rule": "armor_class(Player, AC) <= player_stat(Player, base_ac, BaseAC) & player_stat(Player, dexterity, Dex) & ability_modifier(Dex, DexMod) & (AC == BaseAC - DexMod)"
+        },
+        {
+            "rule": "hit_points(Player, HP) <= player_stat(Player, hit_points, HP)"
+        },
+        {
+            "rule": "is_alive(Player) <= hit_points(Player, HP) & (HP > 0)"
+        },
+        {
+            "rule": "is_unconscious(Player) <= hit_points(Player, HP) & (HP <= 0) & (HP > -10)"
+        },
+        {
+            "rule": "is_dead(Player) <= hit_points(Player, HP) & (HP <= -10)"
+        },
+        {
+            "rule": "turn_undead_target(Cleric, UndeadHD, Target) <= player_stat(Cleric, player_class, cleric) & player_stat(Cleric, level, Level) & turn_undead_chart(Level, UndeadHD, Target)"
+        },
+        {
+            "rule": "can_use_item(Player, Item) <= player_stat(Player, player_class, Class) & item_restriction(Item, Class)"
+        },
+        {
+            "rule": "spell_slots(Player, SpellLevel, Slots) <= player_stat(Player, player_class, Class) & player_stat(Player, level, Level) & class_spell_slots(Class, Level, SpellLevel, Slots)"
+        },
+        {
+            "rule": "exploration_time(Activity, Minutes) <= exploration_activity(Activity, Minutes)"
+        },
+        {
+            "rule": "wandering_monster_check(Location, Chance) <= location_danger(Location, Danger) & danger_wander_chance(Danger, Chance)"
+        }
+    ]
+}

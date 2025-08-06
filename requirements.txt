@@ -1,0 +1,4 @@
+pyDatalog>=0.17.1
+jsonschema>=4.17.0
+click>=8.1.0
+pytest>=7.0.0

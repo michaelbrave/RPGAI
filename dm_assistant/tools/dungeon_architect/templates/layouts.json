@@ -1,0 +1,129 @@
+{
+  "description": "Dungeon layout patterns and connection algorithms",
+  "layout_types": {
+    "linear": {
+      "name": "Linear Layout",
+      "description": "Rooms connected in a straight line with occasional branches",
+      "complexity": "simple",
+      "connection_pattern": "sequential",
+      "branch_chance": 0.2,
+      "secret_room_chance": 0.1,
+      "dead_end_chance": 0.3
+    },
+    "branching": {
+      "name": "Branching Layout", 
+      "description": "Multiple paths with choices and convergence points",
+      "complexity": "medium",
+      "connection_pattern": "tree",
+      "branch_chance": 0.4,
+      "secret_room_chance": 0.2,
+      "dead_end_chance": 0.4
+    },
+    "hub": {
+      "name": "Hub Layout",
+      "description": "Central room with spokes leading to different areas",
+      "complexity": "medium",
+      "connection_pattern": "star",
+      "branch_chance": 0.6,
+      "secret_room_chance": 0.15,
+      "dead_end_chance": 0.2
+    },
+    "maze": {
+      "name": "Maze Layout",
+      "description": "Complex interconnected rooms with multiple paths",
+      "complexity": "complex",
+      "connection_pattern": "grid",
+      "branch_chance": 0.7,
+      "secret_room_chance": 0.3,
+      "dead_end_chance": 0.5
+    },
+    "loop": {
+      "name": "Loop Layout",
+      "description": "Circular or figure-8 pattern allowing backtracking",
+      "complexity": "medium",
+      "connection_pattern": "circular",
+      "branch_chance": 0.3,
+      "secret_room_chance": 0.2,
+      "dead_end_chance": 0.1
+    }
+  },
+  "connection_types": {
+    "door": {
+      "name": "Wooden Door",
+      "difficulty": "none",
+      "can_lock": true,
+      "can_trap": true
+    },
+    "iron_door": {
+      "name": "Iron Door",
+      "difficulty": "medium",
+      "can_lock": true,
+      "can_trap": true
+    },
+    "secret_door": {
+      "name": "Secret Door",
+      "difficulty": "hard",
+      "hidden": true,
+      "can_trap": true
+    },
+    "archway": {
+      "name": "Open Archway",
+      "difficulty": "none",
+      "can_lock": false,
+      "can_trap": false
+    },
+    "corridor": {
+      "name": "Corridor",
+      "difficulty": "none",
+      "length": "variable",
+      "can_trap": true
+    },
+    "stairs": {
+      "name": "Staircase",
+      "difficulty": "none",
+      "vertical": true,
+      "can_trap": true
+    }
+  },
+  "room_relationships": {
+    "entrance": {
+      "connects_to": ["guardian_room", "corridor", "foyer"],
+      "position": "start",
+      "required": true
+    },
+    "guardian_room": {
+      "connects_to": ["main_area", "corridor"],
+      "purpose": "protection",
+      "encounter_chance": 0.8
+    },
+    "main_area": {
+      "connects_to": ["treasure_room", "boss_room", "side_rooms"],
+      "purpose": "exploration",
+      "size": "large"
+    },
+    "treasure_room": {
+      "connects_to": ["main_area"],
+      "purpose": "reward",
+      "treasure_chance": 0.9,
+      "trap_chance": 0.6
+    },
+    "boss_room": {
+      "connects_to": ["main_area"],
+      "purpose": "climax",
+      "position": "end",
+      "encounter_chance": 1.0,
+      "size": "large"
+    },
+    "side_rooms": {
+      "connects_to": ["main_area", "secret_rooms"],
+      "purpose": "optional",
+      "variety": "high"
+    },
+    "secret_rooms": {
+      "connects_to": ["any"],
+      "purpose": "hidden_reward",
+      "hidden": true,
+      "treasure_chance": 0.7
+    }
+  }
+}

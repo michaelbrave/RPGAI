@@ -1,0 +1,211 @@
+{
+    "description": "JSON schema definitions for validation",
+    "room_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "type": {
+                "type": "string",
+                "enum": ["chamber", "corridor", "entrance", "special"]
+            },
+            "size": {
+                "type": "string",
+                "enum": ["small", "medium", "large", "huge"]
+            },
+            "shape": {
+                "type": "string",
+                "enum": ["square", "rectangular", "circular", "irregular", "L-shaped"]
+            },
+            "dimensions": {
+                "type": "object",
+                "properties": {
+                    "width": {"type": "integer", "minimum": 5},
+                    "length": {"type": "integer", "minimum": 5}
+                },
+                "required": ["width", "length"]
+            },
+            "ceiling_height": {"type": "string"},
+            "exits": {"type": "integer", "minimum": 0, "maximum": 10},
+            "features": {
+                "type": "array",
+                "items": {"type": "string"}
+            },
+            "condition": {
+                "type": "string",
+                "enum": ["pristine", "good", "weathered", "damaged", "ruined"]
+            },
+            "lighting": {
+                "type": "string",
+                "enum": ["pitch black", "dim", "shadowy", "bright"]
+            },
+            "treasure": {
+                "type": "string",
+                "enum": ["none", "hidden", "obvious", "trapped"]
+            }
+        },
+        "required": ["type"]
+    },
+    "encounter_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "type": {
+                "type": "string",
+                "enum": ["combat", "trap", "puzzle", "social", "environmental"]
+            },
+            "difficulty": {
+                "type": "string",
+                "enum": ["trivial", "easy", "medium", "hard", "deadly"]
+            },
+            "party_level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+            },
+            "description": {"type": "string"},
+            "monsters": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "name": {"type": "string"},
+                        "cr": {"type": "string"},
+                        "count": {"type": "integer", "minimum": 1}
+                    },
+                    "required": ["name", "count"]
+                }
+            }
+        },
+        "required": ["type", "difficulty"]
+    },
+    "item_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "name": {"type": "string"},
+            "type": {
+                "type": "string",
+                "enum": ["weapon", "armor", "wondrous", "consumable", "tool", "treasure"]
+            },
+            "rarity": {
+                "type": "string", 
+                "enum": ["common", "uncommon", "rare", "very_rare", "legendary", "artifact"]
+            },
+            "damage": {"type": "string"},
+            "ac": {"type": "integer", "minimum": 10, "maximum": 20},
+            "properties": {
+                "type": "array",
+                "items": {"type": "string"}
+            },
+            "effect": {"type": "string"},
+            "cost": {"type": "string"}
+        },
+        "required": ["name", "type"]
+    },
+    "template_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "description": {"type": "string"},
+            "type": {
+                "type": "string",
+                "enum": ["random_choice", "random_int", "dice_roll", "list_of", "conditional"]
+            },
+            "options": {
+                "type": "array",
+                "items": {}
+            },
+            "weights": {
+                "type": "array",
+                "items": {"type": "number", "minimum": 0}
+            },
+            "min": {"type": "integer"},
+            "max": {"type": "integer"},
+            "count": {"type": "integer"},
+            "sides": {"type": "integer", "minimum": 1},
+            "modifier": {"type": "integer"},
+            "item": {},
+            "condition": {"type": "object"},
+            "if_true": {},
+            "if_false": {}
+        }
+    },
+    "rules_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "description": {"type": "string"},
+            "predicates": {
+                "type": "array",
+                "items": {"type": "string"}
+            },
+            "facts": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "predicate": {"type": "string"},
+                        "args": {
+                            "type": "array",
+                            "items": {}
+                        }
+                    },
+                    "required": ["predicate"]
+                }
+            },
+            "rules": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "rule": {"type": "string"}
+                    },
+                    "required": ["rule"]
+                }
+            }
+        },
+        "required": ["predicates"]
+    },
+    "game_state_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "session_id": {"type": ["string", "null"]},
+            "current_location": {"type": ["string", "null"]},
+            "players": {
+                "type": "object",
+                "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                        "name": {"type": "string"},
+                        "level": {"type": "integer", "minimum": 1},
+                        "class": {"type": "string"},
+                        "hit_points": {"type": "integer"},
+                        "strength": {"type": "integer", "minimum": 3, "maximum": 18},
+                        "dexterity": {"type": "integer", "minimum": 3, "maximum": 18},
+                        "constitution": {"type": "integer", "minimum": 3, "maximum": 18},
+                        "intelligence": {"type": "integer", "minimum": 3, "maximum": 18},
+                        "wisdom": {"type": "integer", "minimum": 3, "maximum": 18},
+                        "charisma": {"type": "integer", "minimum": 3, "maximum": 18}
+                    }
+                }
+            },
+            "world": {"type": "object"},
+            "inventory": {
+                "type": "object",
+                "additionalProperties": {"type": "integer", "minimum": 0}
+            },
+            "time": {
+                "type": "object",
+                "properties": {
+                    "day": {"type": "integer", "minimum": 1},
+                    "hour": {"type": "integer", "minimum": 0, "maximum": 23},
+                    "minute": {"type": "integer", "minimum": 0, "maximum": 59}
+                },
+                "required": ["day", "hour", "minute"]
+            },
+            "weather": {"type": "string"},
+            "custom": {"type": "object"}
+        }
+    }
+}
